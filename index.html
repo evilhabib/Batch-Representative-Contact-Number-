@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BGPSK 2026 Reunion – Batch Representative Contact Number</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #f5f5f5;
+      color: #222;
+      padding: 24px 12px 40px;
+    }
+
+    .wrapper {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    header h2 {
+      font-size: 1rem;
+      margin-top: 4px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #2563eb;
+    }
+
+    header h3 {
+      margin-top: 14px;
+      font-size: 1.4rem;
+      letter-spacing: 1px;
+    }
+
+    /* Controls */
+    .controls {
+      margin: 18px 0 22px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .search-input,
+    .batch-select {
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid #cbd5f5;
+      outline: none;
+      font-size: 0.95rem;
+      min-width: 180px;
+      background: #ffffff;
+      box-shadow: 0 2px 4px rgba(15, 23, 42, 0.04);
+    }
+
+    .search-input:focus,
+    .batch-select:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.25);
+    }
+
+    .batches {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px;
+    }
+
+    .batch-card {
+      border-radius: 14px;
+      overflow: hidden;
+      background: #ffffff;
+      box-shadow: 0 8px 16px rgba(15, 23, 42, 0.08);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .batch-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 22px rgba(15, 23, 42, 0.12);
+    }
+
+    .batch-header {
+      padding: 10px 14px;
+      color: #fff;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-size: 0.95rem;
+    }
+
+    .batch-16 { background: #d97706; }
+    .batch-17 { background: #16a34a; }
+    .batch-18 { background: #22c55e; }
+    .batch-19 { background: #0f766e; }
+    .batch-20 { background: #0f172a; }
+
+    .batch-body {
+      padding: 12px 14px 14px;
+      background: #f9fafb;
+    }
+
+    ul.contact-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .contact-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 6px 8px;
+      border-radius: 10px;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+    }
+
+    .contact-item:hover {
+      background: #e5f0ff;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.1);
+    }
+
+    .contact-name {
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .phone-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .phone-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      color: #2563eb;
+      font-weight: 500;
+      word-break: break-all;
+      padding: 2px 0;
+    }
+
+    .phone-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 1px solid currentColor;
+      font-size: 0.75rem;
+    }
+
+    .copy-btn {
+      border: none;
+      outline: none;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      background: #e5e7eb;
+      color: #111827;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: background 0.12s ease, transform 0.12s ease;
+    }
+
+    .copy-btn:hover {
+      background: #d1d5db;
+      transform: translateY(-1px);
+    }
+
+    .copy-btn span {
+      font-size: 0.9rem;
+    }
+
+    .empty-text {
+      font-size: 0.9rem;
+      color: #6b7280;
+      font-style: italic;
+    }
+
+    .copy-toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #16a34a;
+      color: #ecfdf3;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      box-shadow: 0 10px 25px rgba(16, 185, 129, 0.5);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease;
+      z-index: 50;
+    }
+
+    .copy-toast.show {
+      opacity: 1;
+    }
+
+    @media (min-width: 768px) {
+      header h1 {
+        font-size: 2.4rem;
+      }
+      header h3 {
+        font-size: 1.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <header>
+      <h1>BGPSK 2026 REUNION</h1>
+      <h2>BGB PUBLIC SCHOOL, KURIGRAM</h2>
+      <h3>Batch Contacts</h3>
+    </header>
+
+    <!-- Search + Filter -->
+    <div class="controls">
+      <input
+        type="text"
+        id="searchInput"
+        class="search-input"
+        placeholder="নাম বা নম্বর দিয়ে সার্চ করুন..."
+      />
+      <select id="batchFilter" class="batch-select">
+        <option value="all">সব ব্যাচ</option>
+        <option value="16">Batch 16</option>
+        <option value="17">Batch 17</option>
+        <option value="18">Batch 18</option>
+        <option value="19">Batch 19</option>
+        <option value="20">Batch 20</option>
+      </select>
+    </div>
+
+    <section class="batches" id="batchContainer">
+      <!-- Batch 16 -->
+      <article class="batch-card" data-batch="16">
+        <div class="batch-header batch-16">Batch 16</div>
+        <div class="batch-body">
+          <ul class="contact-list">
+            <li class="contact-item" data-name="Dolon" data-phone="01303029420" data-batch="16">
+              <span class="contact-name">1. Dolon</span>
+              <div class="phone-row">
+                <a class="phone-link" href="tel:01303029420">
+                  <span class="phone-icon">📞</span>
+                  <span>01303029420</span>
+                </a>
+                <button class="copy-btn" type="button" data-phone="01303029420">
+                  📋 <span>Copy</span>
+                </button>
+              </div>
+            </li>
+            <li class="contact-item" data-name="Rakib" data-phone="01778285102" data-batch="16">
+              <span class="contact-name">2. Rakib</span>
+              <div class="phone-row">
+                <a class="phone-link" href="tel:01778285102">
+                  <span class="phone-icon">📞</span>
+                  <span>01778285102</span>
+                </a>
+                <button class="copy-btn" type="button" data-phone="01778285102">
+                  📋 <span>Copy</span>
+                </button>
+              </div>
+            </li>
+            <li class="contact-item" data-name="Masum" data-phone="01757014636" data-batch="16">
+              <span class="contact-name">3. Masum</span>
+              <div class="phone-row">
+                <a class="phone-link" href="tel:01757014636">
+                  <span class="phone-icon">📞</span>
+                  <span>01757014636</span>
+                </a>
+                <button class="copy-btn" type="button" data-phone="01757014636">
+                  📋 <span>Copy</span>
+                </button>
+              </div>
+            </li>
+            <li class="contact-item" data-name="Rubina" data-phone="01276944" data-batch="16">
+              <span class="contact-name">4. Rubina</span>
+              <div class="phone-row">
+                <a class="phone-link" href="tel:01276944">
+                  <span class="phone-icon">📞</span>
+                  <span>01276944</span>
+                </a>
+                <button class="copy-btn" type="button" data-phone="01276944">
+                  📋 <span>Copy</span>
+                </button>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Batch 17 -->
+      <article class="batch-card" data-batch="17">
+        <div class="batch-header batch-17">Batch 17</div>
+        <div class="batch-body">
+          <ul class="contact-list">
+            <li class="contact-item" data-name="Maraz" data-phone="01571235695" data-batch="17">
+              <span class="contact-name">1. Maraz</span>
+              <div class="phone-row">
+                <a class="phone-link" href="tel:01571235695">
+                  <span class="phone-icon">📞</span>
+                  <span>01571235695</span>
+                </a>
+                <button class="copy-btn" type="button" data-phone="01571235695">
+                  📋 <span>Copy</span>
+                </button>
+              </div>
+            </li>
+            <li class="contact-item" data-name="Atik" data-phone="01775429517" data-batch="17">
+              <span class="contact-name">2. Atik</span>
+              <div class="phone-row">
+                <a class="phone-link" href="tel:01775429517">
+                  <span class="phone-icon">📞</span>
+                  <span>01775429517</span>
+                </a>
+                <button class="copy-btn" type="button" data-phone="01775429517">
+                  📋 <span>Copy</span>
+                </button>
+              </div>
+            </li>
+            <li class="contact-item" data-name="Nahid" data-phone="01767133381" data-batch="17">
+              <span class="contact-name">3. Nahid</span>
+              <div class="phone-row">
+                <a class="phone-link" href="tel:01767133381">
+                  <span class="phone-icon">📞</span>
+                  <span>01767133381</span>
+                </a>
+                <button class="copy-btn" type="button" data-phone="01767133381">
+                  📋 <span>Copy</span>
+                </button>
+              </div>
+            </li>
+            <li class="contact-item" data-name="Rubina" data-phone="" data-batch="17">
+              <span class="contact-name">4. Rubina</span>
+              <span class="empty-text">Number will be added soon</span>
+            </li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Batch 18 -->
+      <article class="batch-card" data-batch="18">
+        <div class="batch-header batch-18">Batch 18</div>
+        <div class="batch-body">
+          <ul class="contact-list">
+            <li class="contact-item" data-name="Lisa" data-phone="01537111175" data-batch="18">
+              <span class="contact-name">1. Lisa</span>
+              <div class="phone-row">
+                <a class="phone-link" href="tel:01537111175">
+                  <span class="phone-icon">📞</span>
+                  <span>01537111175</span>
+                </a>
+                <button class="copy-btn" type="button" data-phone="01537111175">
+                  📋 <span>Copy</span>
+                </button>
+              </div>
+            </li>
+            <li class="contact-item" data-name="Abdul Kayyum" data-phone="01303020354" data-batch="18">
+              <span class="contact-name">2. Abdul Kayyum</span>
+              <div class="phone-row">
+                <a class="phone-link" href="tel:01303020354">
+                  <span class="phone-icon">📞</span>
+                  <span>01303020354</span>
+                </a>
+                <button class="copy-btn" type="button" data-phone="01303020354">
+                  📋 <span>Copy</span>
+                </button>
+              </div>
+            </li>
+            <li class="contact-item" data-name="Saikat" data-phone="01781074329" data-batch="18">
+              <span class="contact-name">3. Saikat</span>
+              <div class="phone-row">
+                <a class="phone-link" href="tel:01781074329">
+                  <span class="phone-icon">📞</span>
+                  <span>01781074329</span>
+                </a>
+                <button class="copy-btn" type="button" data-phone="01781074329">
+                  📋 <span>Copy</span>
+                </button>
+              </div>
+            </li>
+            <li class="contact-item" data-name="Maruful" data-phone="01317131714" data-batch="18">
+              <span class="contact-name">4. Maruful</span>
+              <div class="phone-row">
+                <a class="phone-link" href="tel:01317131714">
+                  <span class="phone-icon">📞</span>
+                  <span>01317131714</span>
+                </a>
+                <button class="copy-btn" type="button" data-phone="01317131714">
+                  📋 <span>Copy</span>
+                </button>
+              </div>
+            </li>
+            <li class="contact-item" data-name="Kashffya Nahrin" data-phone="01760490888" data-batch="18">
+              <span class="contact-name">5. Kashffya Nahrin</span>
+              <div class="phone-row">
+                <a class="phone-link" href="tel:01760490888">
+                  <span class="phone-icon">📞</span>
+                  <span>01760490888</span>
+                </a>
+                <button class="copy-btn" type="button" data-phone="01760490888">
+                  📋 <span>Copy</span>
+                </button>
+              </div>
+            </li>
+            <li class="contact-item" data-name="Durjoy" data-phone="0157125765" data-batch="18">
+              <span class="contact-name">6. Durjoy</span>
+              <div class="phone-row">
+                <a class="phone-link" href="tel:0157125765">
+                  <span class="phone-icon">📞</span>
+                  <span>0157125765</span>
+                </a>
+                <button class="copy-btn" type="button" data-phone="0157125765">
+                  📋 <span>Copy</span>
+                </button>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Batch 19 -->
+      <article class="batch-card" data-batch="19">
+        <div class="batch-header batch-19">Batch 19</div>
+        <div class="batch-body">
+          <p class="empty-text">
+            Contacts will be added soon for Batch 19.
+          </p>
+        </div>
+      </article>
+
+      <!-- Batch 20 (Card 1) -->
+      <article class="batch-card" data-batch="20">
+        <div class="batch-header batch-20">Batch 20</div>
+        <div class="batch-body">
+          <ul class="contact-list">
+            <li class="contact-item" data-name="Aysha Siddika Asha" data-phone="01781092169" data-batch="20">
+              <span class="contact-name">A. Aysha Siddika Asha</span>
+              <div class="phone-row">
+                <a class="phone-link" href="tel:01781092169">
+                  <span class="phone-icon">📞</span>
+                  <span>01781092169</span>
+                </a>
+                <button class="copy-btn" type="button" data-phone="01781092169">
+                  📋 <span>Copy</span>
+                </button>
+              </div>
+            </li>
+            <li class="contact-item" data-name="Fahim Farhan" data-phone="01761387693" data-batch="20">
+              <span class="contact-name">B. Fahim Farhan</span>
+              <div class="phone-row">
+                <a class="phone-link" href="tel:01761387693">
+                  <span class="phone-icon">📞</span>
+                  <span>01761387693</span>
+                </a>
+                <button class="copy-btn" type="button" data-phone="01761387693">
+                  📋 <span>Copy</span>
+                </button>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Batch 20 (Card 2) -->
+      <article class="batch-card" data-batch="20">
+        <div class="batch-header batch-20">Batch 20</div>
+        <div class="batch-body">
+          <ul class="contact-list">
+            <li class="contact-item" data-name="Himel" data-phone="01328702557" data-batch="20">
+              <span class="contact-name">1. Himel</span>
+              <div class="phone-row">
+                <a class="phone-link" href="tel:01328702557">
+                  <span class="phone-icon">📞</span>
+                  <span>01328702557</span>
+                </a>
+                <button class="copy-btn" type="button" data-phone="01328702557">
+                  📋 <span>Copy</span>
+                </button>
+              </div>
+            </li>
+            <li class="contact-item" data-name="Hasib" data-phone="01560019172" data-batch="20">
+              <span class="contact-name">2. Hasib</span>
+              <div class="phone-row">
+                <a class="phone-link" href="tel:01310839407">
+                  <span class="phone-icon">📞</span>
+                  <span>01310839407</span>
+                </a>
+                <button class="copy-btn" type="button" data-phone="01310839407">
+                  📋 <span>Copy</span>
+                </button>
+              </div>
+            </li>
+            <li class="contact-item" data-name="Sagor" data-phone="01810882923" data-batch="20">
+              <span class="contact-name">3. Sagor</span>
+              <div class="phone-row">
+                <a class="phone-link" href="tel:01810882923">
+                  <span class="phone-icon">📞</span>
+                  <span>01810882923</span>
+                </a>
+                <button class="copy-btn" type="button" data-phone="01810882923">
+                  📋 <span>Copy</span>
+                </button>
+              </div>
+            </li>
+            <li class="contact-item" data-name="Sajib" data-phone="01781813895" data-batch="20">
+              <span class="contact-name">4. Sajib</span>
+              <div class="phone-row">
+                <a class="phone-link" href="tel:01781813895">
+                  <span class="phone-icon">📞</span>
+                  <span>01781813895</span>
+                </a>
+                <button class="copy-btn" type="button" data-phone="01781813895">
+                  📋 <span>Copy</span>
+                </button>
+              </div>
+            </li>
+            <li class="contact-item" data-name="Sowroy" data-phone="01521757381" data-batch="20">
+              <span class="contact-name">5. Sowroy</span>
+              <div class="phone-row">
+                <a class="phone-link" href="tel:01521757381">
+                  <span class="phone-icon">📞</span>
+                  <span>01521757381</span>
+                </a>
+                <button class="copy-btn" type="button" data-phone="01521757381">
+                  📋 <span>Copy</span>
+                </button>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </article>
+    </section>
+  </div>
+
+  <!-- Copy Toast -->
+  <div id="copyToast" class="copy-toast">Number copied!</div>
+
+  <script>
+    // SEARCH + FILTER
+    const searchInput = document.getElementById('searchInput');
+    const batchFilter = document.getElementById('batchFilter');
+    const contactItems = Array.from(document.querySelectorAll('.contact-item'));
+    const batchCards = Array.from(document.querySelectorAll('.batch-card'));
+
+    function applyFilters() {
+      const query = searchInput.value.trim().toLowerCase();
+      const selectedBatch = batchFilter.value;
+
+      // Show/hide individual contacts
+      contactItems.forEach(item => {
+        const name = item.dataset.name ? item.dataset.name.toLowerCase() : '';
+        const phone = item.dataset.phone ? item.dataset.phone.toLowerCase() : '';
+        const batch = item.dataset.batch;
+
+        const matchesBatch = selectedBatch === 'all' || batch === selectedBatch;
+        const matchesQuery =
+          !query ||
+          name.includes(query) ||
+          phone.includes(query);
+
+        item.style.display = matchesBatch && matchesQuery ? '' : 'none';
+      });
+
+      // Hide whole batch card if all contacts inside it are hidden (and it has any)
+      batchCards.forEach(card => {
+        const batch = card.dataset.batch;
+        const itemsInCard = contactItems.filter(i => i.dataset.batch === batch);
+        if (itemsInCard.length === 0) return; // batch without contacts (like "will be added soon")
+
+        const hasVisible = itemsInCard.some(i => i.style.display !== 'none');
+        const matchesBatchGlobal =
+          selectedBatch === 'all' || batch === selectedBatch;
+
+        card.style.display = hasVisible && matchesBatchGlobal ? '' : (selectedBatch === 'all' ? (hasVisible ? '' : 'none') : '');
+      });
+
+      // For cards that have only text (like Batch 19)
+      batchCards
+        .filter(card => card.querySelector('.empty-text') && !card.querySelector('.contact-item'))
+        .forEach(card => {
+          const batch = card.dataset.batch;
+          const matchesBatch = selectedBatch === 'all' || batch === selectedBatch;
+          card.style.display = matchesBatch ? '' : 'none';
+        });
+    }
+
+    searchInput.addEventListener('input', applyFilters);
+    batchFilter.addEventListener('change', applyFilters);
+
+    // COPY BUTTON
+    const copyToast = document.getElementById('copyToast');
+    let toastTimeout;
+
+    function showToast(message) {
+      copyToast.textContent = message;
+      copyToast.classList.add('show');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        copyToast.classList.remove('show');
+      }, 1600);
+    }
+
+    document.addEventListener('click', async (e) => {
+      const btn = e.target.closest('.copy-btn');
+      if (!btn) return;
+
+      const phone = btn.dataset.phone || '';
+      if (!phone) {
+        showToast('No number to copy');
+        return;
+      }
+
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(phone);
+        } else {
+          // Fallback
+          const temp = document.createElement('textarea');
+          temp.value = phone;
+          document.body.appendChild(temp);
+          temp.select();
+          document.execCommand('copy');
+          document.body.removeChild(temp);
+        }
+        showToast('Number copied: ' + phone);
+      } catch (err) {
+        console.error(err);
+        showToast('Failed to copy');
+      }
+    });
+  </script>
+</body>
+</html>
